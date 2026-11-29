@@ -1,21 +1,12 @@
-public class Buku implements Produk {
-    String jenis;
-    String judul;
-    String penulis;
-    int harga;
-    int beratGram;
-    double ukuranMB;
-    int durasiMenit;
+public abstract class Buku implements Produk {
+    private final String judul;
+    private final String penulis;
+    private final int harga;
 
-    public Buku(String jenis, String judul, String penulis, int harga,
-                int beratGram, double ukuranMB, int durasiMenit) {
-        this.jenis = jenis;
+    public Buku(String judul, String penulis, int harga) {
         this.judul = judul;
         this.penulis = penulis;
         this.harga = harga;
-        this.beratGram = beratGram;
-        this.ukuranMB = ukuranMB;
-        this.durasiMenit = durasiMenit;
     }
 
     @Override
@@ -33,30 +24,6 @@ public class Buku implements Produk {
         return harga;
     }
 
-    @Override
-    public int getBeratGram() {
-        if (!jenis.equals("CETAK")) {
-            throw new UnsupportedOperationException(judul + " tidak punya berat");
-        }
-        return beratGram;
-    }
-
-    @Override
-    public String linkUnduh() {
-        String slug = judul.toLowerCase().replace(' ', '-');
-        if (jenis.equals("DIGITAL")) {
-            return "https://toko.buku/ebook/" + slug;
-        } else if (jenis.equals("AUDIO")) {
-            return "https://toko.buku/audio/" + slug;
-        }
-        throw new UnsupportedOperationException(judul + " tidak bisa diunduh");
-    }
-
-    @Override
-    public int getDurasiMenit() {
-        if (!jenis.equals("AUDIO")) {
-            throw new UnsupportedOperationException(judul + " bukan buku audio");
-        }
-        return durasiMenit;
-    }
+    public abstract int hitungHargaAkhir();
+    public abstract String getKeterangan();
 }
