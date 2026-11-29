@@ -1,4 +1,4 @@
-public class BukuCetak extends Buku {
+public class BukuCetak extends Buku implements BisaDikirim {
     private final int beratGram;
 
     public BukuCetak(String judul, String penulis, int harga, int beratGram) {
@@ -11,6 +11,7 @@ public class BukuCetak extends Buku {
         return kelipatan * 5000;
     }
 
+    @Override
     public int getBeratGram() {
         return beratGram;
     }

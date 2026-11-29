@@ -3,34 +3,34 @@ import java.util.List;
 
 public class Keranjang {
     private final List<Buku> daftarBuku = new ArrayList<>();
-    private final List<BukuCetak> daftarCetak = new ArrayList<>();
-    private final List<String> daftarLinkUnduh = new ArrayList<>();
+    private final List<BisaDikirim> daftarDikirim = new ArrayList<>();
+    private final List<BisaDiunduh> daftarDiunduh = new ArrayList<>();
 
     public void tambah(BukuCetak buku) {
         daftarBuku.add(buku);
-        daftarCetak.add(buku);
+        daftarDikirim.add(buku);
     }
 
     public void tambah(BukuDigital buku) {
         daftarBuku.add(buku);
-        daftarLinkUnduh.add(buku.linkUnduh());
+        daftarDiunduh.add(buku);
     }
 
     public void tambah(BukuAudio buku) {
         daftarBuku.add(buku);
-        daftarLinkUnduh.add(buku.linkUnduh());
+        daftarDiunduh.add(buku);
     }
 
     public List<Buku> getDaftarBuku() {
         return daftarBuku;
     }
 
-    public List<BukuCetak> getDaftarCetak() {
-        return daftarCetak;
+    public List<BisaDikirim> getDaftarDikirim() {
+        return daftarDikirim;
     }
 
-    public List<String> getDaftarLinkUnduh() {
-        return daftarLinkUnduh;
+    public List<BisaDiunduh> getDaftarDiunduh() {
+        return daftarDiunduh;
     }
 
     public int hitungTotalBelanja() {

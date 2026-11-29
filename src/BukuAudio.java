@@ -1,4 +1,4 @@
-public class BukuAudio extends Buku {
+public class BukuAudio extends Buku implements BisaDiunduh {
     private final int durasiMenit;
 
     public BukuAudio(String judul, String penulis, int harga, int durasiMenit) {
@@ -6,6 +6,7 @@ public class BukuAudio extends Buku {
         this.durasiMenit = durasiMenit;
     }
 
+    @Override
     public String linkUnduh() {
         String slug = getJudul().toLowerCase().replace(' ', '-');
         return "https://toko.buku/audio/" + slug;

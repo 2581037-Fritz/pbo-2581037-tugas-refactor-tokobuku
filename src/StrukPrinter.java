@@ -15,14 +15,14 @@ public class StrukPrinter {
         System.out.println("Total bayar   : " + FormatUang.rupiah(totalBayar));
 
         int totalBerat = 0;
-        for (BukuCetak b : keranjang.getDaftarCetak()) {
-            totalBerat += b.getBeratGram();
+        for (BisaDikirim item : keranjang.getDaftarDikirim()) {
+            totalBerat += item.getBeratGram();
         }
         System.out.println("Berat kiriman : " + totalBerat + " gram");
 
         System.out.println("-------------- LINK UNDUH ---------------");
-        for (String link : keranjang.getDaftarLinkUnduh()) {
-            System.out.println(link);
+        for (BisaDiunduh item : keranjang.getDaftarDiunduh()) {
+            System.out.println(item.linkUnduh());
         }
         System.out.println("-----------------------------------------");
     }

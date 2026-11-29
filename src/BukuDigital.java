@@ -1,4 +1,4 @@
-public class BukuDigital extends Buku {
+public class BukuDigital extends Buku implements BisaDiunduh {
     private final double ukuranMB;
 
     public BukuDigital(String judul, String penulis, int harga, double ukuranMB) {
@@ -6,6 +6,7 @@ public class BukuDigital extends Buku {
         this.ukuranMB = ukuranMB;
     }
 
+    @Override
     public String linkUnduh() {
         String slug = getJudul().toLowerCase().replace(' ', '-');
         return "https://toko.buku/ebook/" + slug;
