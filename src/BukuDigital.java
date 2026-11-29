@@ -6,6 +6,11 @@ public class BukuDigital extends Buku {
         this.ukuranMB = ukuranMB;
     }
 
+    public String linkUnduh() {
+        String slug = getJudul().toLowerCase().replace(' ', '-');
+        return "https://toko.buku/ebook/" + slug;
+    }
+
     @Override
     public int hitungHargaAkhir() {
         return getHarga() * 80 / 100;
@@ -14,21 +19,5 @@ public class BukuDigital extends Buku {
     @Override
     public String getKeterangan() {
         return ukuranMB + " MB, diskon 20%";
-    }
-
-    @Override
-    public int getBeratGram() {
-        throw new UnsupportedOperationException(getJudul() + " tidak punya berat");
-    }
-
-    @Override
-    public String linkUnduh() {
-        String slug = getJudul().toLowerCase().replace(' ', '-');
-        return "https://toko.buku/ebook/" + slug;
-    }
-
-    @Override
-    public int getDurasiMenit() {
-        throw new UnsupportedOperationException(getJudul() + " bukan buku audio");
     }
 }

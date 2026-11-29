@@ -23,7 +23,4 @@ public abstract class Buku implements Produk {
     public int getHarga() {
         return harga;
     }
-
-    public abstract int hitungHargaAkhir();
-    public abstract String getKeterangan();
 }

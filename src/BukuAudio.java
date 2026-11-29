@@ -6,6 +6,15 @@ public class BukuAudio extends Buku {
         this.durasiMenit = durasiMenit;
     }
 
+    public String linkUnduh() {
+        String slug = getJudul().toLowerCase().replace(' ', '-');
+        return "https://toko.buku/audio/" + slug;
+    }
+
+    public int getDurasiMenit() {
+        return durasiMenit;
+    }
+
     @Override
     public int hitungHargaAkhir() {
         return getHarga() * 90 / 100;
@@ -14,21 +23,5 @@ public class BukuAudio extends Buku {
     @Override
     public String getKeterangan() {
         return durasiMenit + " menit, diskon 10%";
-    }
-
-    @Override
-    public int getBeratGram() {
-        throw new UnsupportedOperationException(getJudul() + " tidak punya berat");
-    }
-
-    @Override
-    public String linkUnduh() {
-        String slug = getJudul().toLowerCase().replace(' ', '-');
-        return "https://toko.buku/audio/" + slug;
-    }
-
-    @Override
-    public int getDurasiMenit() {
-        return durasiMenit;
     }
 }

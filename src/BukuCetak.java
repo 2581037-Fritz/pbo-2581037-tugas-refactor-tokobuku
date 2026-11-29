@@ -11,6 +11,10 @@ public class BukuCetak extends Buku {
         return kelipatan * 5000;
     }
 
+    public int getBeratGram() {
+        return beratGram;
+    }
+
     @Override
     public int hitungHargaAkhir() {
         return getHarga() + hitungOngkir();
@@ -19,20 +23,5 @@ public class BukuCetak extends Buku {
     @Override
     public String getKeterangan() {
         return beratGram + " gram, ongkir " + FormatUang.rupiah(hitungOngkir());
-    }
-
-    @Override
-    public int getBeratGram() {
-        return beratGram;
-    }
-
-    @Override
-    public String linkUnduh() {
-        throw new UnsupportedOperationException(getJudul() + " tidak bisa diunduh");
-    }
-
-    @Override
-    public int getDurasiMenit() {
-        throw new UnsupportedOperationException(getJudul() + " bukan buku audio");
     }
 }
